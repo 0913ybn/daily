@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f3ed">
+<meta name="description" content="私人的收支紀錄、預算管理與消費評估工具。">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="日常帳本">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>日常帳本 v1.2</title>
+<style>
+:root{--bg:#f6f3ed;--paper:#fffefa;--ink:#343630;--muted:#85877e;--line:#e9e5dc;--green:#667c68;--green2:#e8eee6;--red:#b96d61;--redbg:#f7eae6;--gold:#b08c55;--shadow:0 8px 28px rgba(65,60,48,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Segoe UI",sans-serif;font-size:15px}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px calc(88px + env(safe-area-inset-bottom))}.top{display:flex;align-items:center;justify-content:space-between;padding:20px 2px 14px}.brand{font-size:22px;font-weight:750;letter-spacing:.04em}.sub{color:var(--muted);font-size:12px;margin-top:3px}.month{display:flex;align-items:center;gap:8px}.month button,.iconbtn{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 11px;color:var(--ink)}.month strong{min-width:84px;text-align:center}.page{display:none}.page.active{display:block}.hero{background:var(--green);color:#fff;border-radius:22px;padding:22px;margin:8px 0 14px;box-shadow:var(--shadow)}.hero .label{font-size:13px;opacity:.82}.hero .amount{font-size:34px;font-weight:750;letter-spacing:.02em;margin:7px 0 18px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{border-top:1px solid #ffffff45;padding-top:12px}.stat small{opacity:.78}.stat strong{display:block;font-size:18px;margin-top:4px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0;box-shadow:var(--shadow)}.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.cardhead h2{font-size:16px;margin:0}.muted{color:var(--muted)}.small{font-size:12px}.progress{height:9px;border-radius:99px;background:#eeece5;overflow:hidden}.progress span{display:block;height:100%;background:var(--green);border-radius:99px}.progress.over span{background:var(--red)}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.btn{border:0;border-radius:13px;background:var(--green);color:white;padding:12px 16px;font-weight:650}.btn.secondary{background:var(--green2);color:var(--green)}.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}.btn.danger{background:var(--redbg);color:var(--red)}.btn.full{width:100%}.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.entry{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}.entry:last-child{border:0}.entryleft{display:flex;align-items:center;gap:10px;min-width:0}.dot{width:38px;height:38px;border-radius:13px;background:var(--green2);display:grid;place-items:center;font-size:17px;flex-shrink:0}.entryname{font-weight:650}.entrymeta{font-size:12px;color:var(--muted);margin-top:3px}.money{font-weight:700;white-space:nowrap}.income{color:var(--green)}.expense{color:var(--red)}.tabs{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#fffefaed;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}.tabsin{width:min(760px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.tab{border:0;background:transparent;color:var(--muted);padding:7px 2px;border-radius:12px;font-size:11px}.tab span{display:block;font-size:20px;margin-bottom:3px}.tab.active{color:var(--green);background:var(--green2);font-weight:700}.field{margin:12px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fffefa;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--green)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pill{display:inline-block;padding:5px 9px;border-radius:99px;background:var(--green2);color:var(--green);font-size:11px}.pill.warn{background:var(--redbg);color:var(--red)}.barrow{display:grid;grid-template-columns:82px 1fr 70px;gap:8px;align-items:center;margin:13px 0;font-size:12px}.bar{height:8px;background:#efede7;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#879b85;border-radius:99px}.empty{text-align:center;padding:28px 10px;color:var(--muted);font-size:13px}.sectiontitle{font-size:18px;font-weight:750;margin:16px 2px 8px}.notice{padding:12px 14px;border-radius:13px;background:#f5efe2;color:#80683e;font-size:12px;line-height:1.6;margin:10px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1;min-width:110px}.modalback{position:fixed;inset:0;background:#25251f66;z-index:10;display:none;align-items:flex-end;justify-content:center}.modalback.show{display:flex}.modal{width:min(760px,100%);max-height:92dvh;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom))}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0;font-size:18px}.close{border:0;background:transparent;font-size:24px;color:var(--muted)}.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#343630;color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:20}.toast.show{opacity:1}.divider{height:1px;background:var(--line);margin:12px 0}.footnote{font-size:11px;color:var(--muted);line-height:1.6;margin:16px 2px}.hidden{display:none!important}
+@media(min-width:600px){.modalback{align-items:center}.modal{border-radius:22px;max-width:540px}.app{padding-top:18px}.tabs{bottom:12px;left:50%;right:auto;transform:translateX(-50%);width:min(720px,calc(100% - 24px));border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div><div class="brand">日常帳本</div><div class="sub">把每一筆花費，都放在心上</div></div><div class="month"><button id="prevMonth" aria-label="上個月">‹</button><strong id="monthLabel"></strong><button id="nextMonth" aria-label="下個月">›</button></div></header>
+
+<main>
+<section class="page active" id="page-home">
+ <div class="hero"><div class="label">本月可用餘額</div><div class="amount" id="balance">NT$0</div><div class="stats"><div class="stat"><small>收入</small><strong id="incomeTotal">NT$0</strong></div><div class="stat"><small>支出</small><strong id="expenseTotal">NT$0</strong></div></div></div>
+ <div class="card"><div class="cardhead"><h2>本月預算</h2><button class="iconbtn small" id="editBudget">設定</button></div><div class="row" style="margin-bottom:9px"><strong id="budgetText">尚未設定預算</strong><span class="small muted" id="budgetPercent">—</span></div><div class="progress" id="budgetProgress"><span style="width:0%"></span></div><div class="row small muted" style="margin-top:9px"><span id="spentText">已使用 NT$0</span><span id="leftText">剩餘 —</span></div></div>
+ <div class="quick"><button class="btn" id="quickExpense">＋ 記一筆支出</button><button class="btn secondary" id="quickIncome">＋ 記一筆收入</button></div>
+ <div class="card"><div class="cardhead"><h2>消費前想一想</h2><span class="pill">消費評估</span></div><p class="small muted" style="line-height:1.7;margin:0 0 12px">輸入想買的金額，參考本月預算與尚未納入帳本的固定支出、分期款項，幫自己做決定。</p><button class="btn secondary full" id="openDecision">評估這筆消費</button></div>
+ <div class="card"><div class="cardhead"><h2>最近紀錄</h2><button class="iconbtn small" data-goto="records">全部</button></div><div id="recentList"></div></div>
+ <div class="card"><div class="cardhead"><h2>本月支出分類</h2><span class="small muted">依金額排序</span></div><div id="homeCategories"></div></div>
+</section>
+
+<section class="page" id="page-records">
+ <div class="row"><div class="sectiontitle">收支紀錄</div><button class="btn" id="addRecord">＋ 新增</button></div>
+ <div class="card"><div class="formgrid"><div class="field"><label>類型</label><select id="filterType"><option value="all">全部</option><option value="expense">支出</option><option value="income">收入</option></select></div><div class="field"><label>分類</label><select id="filterCategory"><option value="all">全部分類</option></select></div></div><div id="recordList"></div></div>
+</section>
+
+<section class="page" id="page-analysis">
+ <div class="sectiontitle">每月消費分析</div>
+ <div class="card"><div class="cardhead"><h2>支出分類</h2><span class="small muted" id="analysisTotal"></span></div><div id="analysisCategories"></div></div>
+ <div class="card"><div class="cardhead"><h2>本月收支</h2></div><div id="analysisSummary"></div></div>
+ <div class="card"><div class="cardhead"><h2>每日支出</h2></div><div id="dailyBars"></div></div>
+</section>
+
+<section class="page" id="page-plans">
+ <div class="row"><div class="sectiontitle">固定支出與分期</div></div>
+ <div class="card"><div class="cardhead"><h2>固定支出</h2><button class="iconbtn small" id="addRecurring">＋ 新增</button></div><div id="recurringList"></div></div>
+ <div class="card"><div class="cardhead"><h2>分期付款</h2><button class="iconbtn small" id="addInstallment">＋ 新增</button></div><div id="installmentList"></div></div>
+ <div class="notice">這裡是支出規劃紀錄，不會自動向銀行或信用卡扣款。請以銀行帳單的實際金額與日期為準。</div>
+</section>
+
+<section class="page" id="page-settings">
+ <div class="sectiontitle">設定與資料</div>
+ <div class="card"><div class="cardhead"><h2>每月預算與生活費</h2></div><div class="field"><label>本月預算（新台幣）</label><input type="number" min="0" step="1" id="settingsBudget" placeholder="例如 20000"></div><div class="field"><label>每月基本生活費保留額（新台幣）</label><input type="number" min="0" step="1" id="settingsReserve" placeholder="例如 8000"></div><p class="small muted" style="line-height:1.6">這筆金額會在「消費前想一想」中先保留，不列為已支出；可依食物、交通、住房等基本需求自行設定。</p><button class="btn full" id="saveBudget">儲存設定</button></div>
+ <div class="card"><div class="cardhead"><h2>資料備份與還原</h2></div><p class="small muted">備份會下載一份 JSON 檔案。請妥善保存；檔案包含你的個人記帳資料。</p><div class="actions"><button class="btn secondary" id="exportData">匯出備份</button><button class="btn ghost" id="importButton">還原備份</button><input type="file" id="importFile" accept=".json,application/json" class="hidden"></div><div class="divider"></div><button class="btn danger full" id="clearData">清除本機所有資料</button></div>
+ <div class="card"><h2 style="font-size:15px;margin-top:0">使用說明</h2><p class="small muted" style="line-height:1.8">資料保存在目前瀏覽器的本機儲存空間。清除瀏覽器資料、移除網站資料或更換手機可能造成資料遺失。建議定期匯出備份。此版本不會將帳目上傳至雲端。</p><div class="divider"></div><p class="small muted" style="line-height:1.8"><strong>v1.2 功能運作方式</strong><br>・固定支出與分期付款只作為管理清單，不會自動新增每月交易紀錄。<br>・預算只顯示金額、使用比例與剩餘額，不提供 80%／超額警告或背景推播。<br>・消費評估會先扣除你設定的基本生活費保留額，再依帳本資料提供參考，不會替你做付款或購買決定。<br>・支出可標記 💭 情緒花費，並用單一情緒圖示記錄當下感受；不需要填寫情緒細節。</p><span class="pill">本機儲存</span> <span class="pill">無外部 API</span></div>
+</section>
+</main>
+</div>
+
+<nav class="tabs"><div class="tabsin">
+<button class="tab active" data-page="home"><span>⌂</span>總覽</button><button class="tab" data-page="records"><span>≡</span>紀錄</button><button class="tab" data-page="analysis"><span>◔</span>分析</button><button class="tab" data-page="plans"><span>▤</span>帳單</button><button class="tab" data-page="settings"><span>⚙</span>設定</button>
+</div></nav>
+
+<div class="modalback" id="modalBack"><div class="modal"><div class="modalhead"><h2 id="modalTitle">新增紀錄</h2><button class="close" id="closeModal">×</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+(()=>{
+const KEY='daily-ledger-v1';
+const cats={expense:['餐飲','交通','購物','生活','娛樂','醫療','居家','帳單','其他'],income:['薪資','獎金','接案','退款','其他']};
+const icons={'餐飲':'🍽️','交通':'🚇','購物':'🛍️','生活':'🧺','娛樂':'🎬','醫療':'🌿','居家':'🏠','帳單':'🧾','薪資':'💼','獎金':'🎁','接案':'✍️','退款':'↩️','其他':'✦'};
+let data=load(), viewDate=new Date(), activePage='home';
+function fresh(){return {transactions:[],recurring:[],installments:[],budgets:{},essentialReserve:0}}
+function load(){try{return {...fresh(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return fresh()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function money(n){return 'NT$'+Math.round(Number(n)||0).toLocaleString('en-US')}
+function monthKey(d=viewDate){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`}
+function today(){return new Date().toISOString().slice(0,10)}
+function monthItems(){return data.transactions.filter(t=>t.date&&t.date.slice(0,7)===monthKey())}
+function sum(arr,type){return arr.filter(x=>x.type===type).reduce((s,x)=>s+Number(x.amount||0),0)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(s){const el=document.getElementById('toast');el.textContent=s;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
+function setPage(p){activePage=p;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.page===p));render()}
+function modal(title,html){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=html;document.getElementById('modalBack').classList.add('show')}
+function closeModal(){document.getElementById('modalBack').classList.remove('show')}
+function field(label,id,type='text',value='',extra=''){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" value="${esc(value)}" ${extra}></div>`}
+function catOptions(type,selected){return cats[type].map(c=>`<option ${c===selected?'selected':''}>${c}</option>`).join('')}
+function openTransaction(type='expense',item=null){
+const t=item||{type,amount:'',category:cats[type][0],date:today(),note:''};
+modal(item?'編輯紀錄':'新增'+(type==='expense'?'支出':'收入'),`
+<div class="field"><label>收支類型</label><select id="tType"><option value="expense" ${t.type==='expense'?'selected':''}>支出</option><option value="income" ${t.type==='income'?'selected':''}>收入</option></select></div>
+${field('金額（NT$）','tAmount','number',t.amount,'min="1" step="1" inputmode="numeric"')}
+<div class="formgrid"><div class="field"><label>分類</label><select id="tCategory">${catOptions(t.type,t.category)}</select></div><div class="field"><label>日期</label><input id="tDate" type="date" value="${esc(t.date)}"></div></div>
+${field('備註（選填）','tNote','text',t.note,'placeholder="例如：午餐"')}
+<div id="emotionFields" class="${t.type==='expense'?'':'hidden'}"><div class="field"><label style="display:flex;align-items:center;gap:8px;color:var(--ink)"><input id="tEmotional" type="checkbox" style="width:auto" ${t.emotional?'checked':''}> 💭 情緒花費</label></div><div class="field"><label>當下情緒（選擇圖示即可）</label><select id="tMood"><option value="">不標記</option>${[['😌','平靜'],['😊','開心'],['😔','低落'],['😣','焦慮'],['😡','生氣'],['😵','疲憊'],['😶','麻木'],['🥺','壓力']].map(([emoji,label])=>`<option value="${emoji}" ${t.mood===emoji?'selected':''}>${emoji}</option>`).join('')}</select></div></div>
+<div class="actions"><button class="btn full" id="saveTransaction">儲存</button>${item?'<button class="btn danger" id="deleteTransaction">刪除</button>':''}</div>`);
+const typeEl=document.getElementById('tType');typeEl.onchange=()=>{document.getElementById('tCategory').innerHTML=catOptions(typeEl.value,cats[typeEl.value][0]);document.getElementById('emotionFields').classList.toggle('hidden',typeEl.value!=='expense')};
+document.getElementById('saveTransaction').onclick=()=>{const amount=Number(document.getElementById('tAmount').value);if(!(amount>0)){toast('請輸入有效金額');return}const emotional=typeEl.value==='expense'&&document.getElementById('tEmotional').checked;const obj={id:item?.id||crypto.randomUUID(),type:typeEl.value,amount,category:document.getElementById('tCategory').value,date:document.getElementById('tDate').value||today(),note:document.getElementById('tNote').value.trim(),emotional,mood:emotional?document.getElementById('tMood').value:''};if(item)data.transactions=data.transactions.map(x=>x.id===item.id?obj:x);else data.transactions.push(obj);save();closeModal();render();toast('已儲存紀錄')};
+if(item)document.getElementById('deleteTransaction').onclick=()=>{if(confirm('確定刪除這筆紀錄？')){data.transactions=data.transactions.filter(x=>x.id!==item.id);save();closeModal();render();toast('已刪除')}};
+}
+function render(){
+document.getElementById('monthLabel').textContent=`${viewDate.getFullYear()}年 ${viewDate.getMonth()+1}月`;
+const items=monthItems(),inc=sum(items,'income'),out=sum(items,'expense'),budget=Number(data.budgets[monthKey()]||0),left=budget-out,pct=budget?Math.min(100,out/budget*100):0;
+document.getElementById('balance').textContent=money(inc-out);document.getElementById('incomeTotal').textContent=money(inc);document.getElementById('expenseTotal').textContent=money(out);
+document.getElementById('budgetText').textContent=budget?`${money(out)} / ${money(budget)}`:'尚未設定預算';document.getElementById('budgetPercent').textContent=budget?`${Math.round(out/budget*100)}%`:'—';
+document.querySelector('#budgetProgress span').style.width=pct+'%';document.getElementById('budgetProgress').classList.toggle('over',budget>0&&out>budget);
+document.getElementById('spentText').textContent='已使用 '+money(out);document.getElementById('leftText').textContent=budget?(left>=0?'剩餘 '+money(left):'超出 '+money(-left)):'剩餘 —';
+
+const recent=[...items].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);document.getElementById('recentList').innerHTML=recent.length?recent.map(entryHTML).join(''):'<div class="empty">還沒有紀錄，從新增第一筆開始吧。</div>';
+const grouped=groupCats(items);document.getElementById('homeCategories').innerHTML=categoryHTML(grouped,out);
+renderRecords();renderAnalysis(items,inc,out);renderPlans();document.getElementById('settingsBudget').value=budget||'';document.getElementById('settingsReserve').value=Number(data.essentialReserve)||'';
+}
+function entryHTML(t){return `<div class="entry" data-id="${esc(t.id)}"><div class="entryleft"><div class="dot">${icons[t.category]||'✦'}</div><div style="min-width:0"><div class="entryname">${esc(t.category)} ${t.emotional?'<span title="情緒花費">💭</span>':''}${t.emotional&&t.mood?`<span title="當下情緒">${esc(t.mood)}</span>`:''} ${t.note?'<span class="muted" style="font-weight:400">· '+esc(t.note)+'</span>':''}</div><div class="entrymeta">${esc(t.date)}</div></div></div><div class="money ${t.type==='income'?'income':'expense'}">${t.type==='income'?'+':'−'}${money(t.amount)}</div></div>`}
+function groupCats(items){const g={};items.filter(t=>t.type==='expense').forEach(t=>g[t.category]=(g[t.category]||0)+Number(t.amount));return Object.entries(g).sort((a,b)=>b[1]-a[1])}
+function categoryHTML(groups,total){if(!groups.length)return '<div class="empty">本月尚無支出分類</div>';return groups.map(([c,v])=>`<div class="barrow"><span>${icons[c]||'✦'} ${esc(c)}</span><div class="bar"><i style="width:${total?Math.min(100,v/total*100):0}%"></i></div><strong style="text-align:right">${money(v)}</strong></div>`).join('')}
+function renderRecords(){const f=document.getElementById('filterType').value,fc=document.getElementById('filterCategory').value;const all=[...monthItems()].filter(t=>(f==='all'||t.type===f)&&(fc==='all'||t.category===fc)).sort((a,b)=>b.date.localeCompare(a.date));document.getElementById('filterCategory').innerHTML='<option value="all">全部分類</option>'+[...new Set([...cats.expense,...cats.income])].map(c=>`<option ${c===fc?'selected':''}>${c}</option>`).join('');document.getElementById('recordList').innerHTML=all.length?all.map(entryHTML).join(''):'<div class="empty">這個月份還沒有符合條件的紀錄。</div>'}
+function renderAnalysis(items,inc,out){const groups=groupCats(items);document.getElementById('analysisTotal').textContent=money(out);document.getElementById('analysisCategories').innerHTML=categoryHTML(groups,out);document.getElementById('analysisSummary').innerHTML=`<div class="row" style="padding:8px 0"><span class="muted">收入</span><strong class="income">${money(inc)}</strong></div><div class="row" style="padding:8px 0"><span class="muted">支出</span><strong class="expense">${money(out)}</strong></div><div class="divider"></div><div class="row"><strong>本月結餘</strong><strong>${money(inc-out)}</strong></div>`;
+const days={};items.filter(t=>t.type==='expense').forEach(t=>{const d=Number(t.date.slice(8,10));days[d]=(days[d]||0)+Number(t.amount)});const max=Math.max(1,...Object.values(days));const keys=Object.keys(days).sort((a,b)=>Number(a)-Number(b));document.getElementById('dailyBars').innerHTML=keys.length?keys.map(d=>`<div class="barrow"><span>${d} 日</span><div class="bar"><i style="width:${days[d]/max*100}%"></i></div><strong style="text-align:right">${money(days[d])}</strong></div>`).join(''):'<div class="empty">尚無每日支出資料</div>'}
+function renderPlans(){
+document.getElementById('recurringList').innerHTML=data.recurring.length?data.recurring.map(x=>`<div class="entry"><div><div class="entryname">${esc(x.name)}</div><div class="entrymeta">每月 ${esc(x.day)} 日 · ${esc(x.category)}</div></div><div class="row"><strong>${money(x.amount)}</strong><button class="iconbtn small" data-del-rec="${esc(x.id)}">刪除</button></div></div>`).join(''):'<div class="empty">尚未設定固定支出</div>';
+document.getElementById('installmentList').innerHTML=data.installments.length?data.installments.map(x=>{const paid=Number(x.paid)||0,total=Number(x.count)||1,per=Number(x.amount)||0;return `<div class="entry"><div style="min-width:0"><div class="entryname">${esc(x.name)}</div><div class="entrymeta">${paid}/${total} 期 · 每期 ${money(per)} · 剩餘 ${money((total-paid)*per)}</div><div class="progress" style="margin-top:7px;width:150px"><span style="width:${Math.min(100,paid/total*100)}%"></span></div></div><div style="display:flex;gap:5px;align-items:center"><button class="iconbtn small" data-paid="${esc(x.id)}">＋一期</button><button class="iconbtn small" data-del-inst="${esc(x.id)}">×</button></div></div>`}).join(''):'<div class="empty">尚未設定分期付款</div>';
+}
+function openRecurring(){modal('新增固定支出',`${field('項目名稱','rName','text','','placeholder="例如：手機費"')}${field('每月金額（NT$）','rAmount','number','','min="1"') }<div class="formgrid"><div class="field"><label>扣款日</label><input id="rDay" type="number" min="1" max="31" value="5"></div><div class="field"><label>分類</label><select id="rCat">${catOptions('expense','帳單')}</select></div></div><button class="btn full" id="saveRecurring">儲存固定支出</button>`);document.getElementById('saveRecurring').onclick=()=>{const name=document.getElementById('rName').value.trim(),amount=Number(document.getElementById('rAmount').value);if(!name||amount<=0){toast('請填寫名稱與有效金額');return}data.recurring.push({id:crypto.randomUUID(),name,amount,day:Math.max(1,Math.min(31,Number(document.getElementById('rDay').value)||1)),category:document.getElementById('rCat').value});save();closeModal();render();toast('已新增固定支出')}}
+function openInstallment(){modal('新增分期付款',`${field('分期項目','iName','text','','placeholder="例如：筆電"')}${field('每期金額（NT$）','iAmount','number','','min="1"') }<div class="formgrid">${field('總期數','iCount','number','12','min="1" step="1"')}${field('已繳期數','iPaid','number','0','min="0" step="1"')}</div>${field('備註（選填）','iNote','text','','placeholder="例如：某銀行信用卡"')}<button class="btn full" id="saveInstallment">儲存分期</button>`);document.getElementById('saveInstallment').onclick=()=>{const name=document.getElementById('iName').value.trim(),amount=Number(document.getElementById('iAmount').value),count=Number(document.getElementById('iCount').value),paid=Number(document.getElementById('iPaid').value);if(!name||amount<=0||count<1||paid<0||paid>count){toast('請檢查分期資料');return}data.installments.push({id:crypto.randomUUID(),name,amount,count,paid,note:document.getElementById('iNote').value});save();closeModal();render();toast('已新增分期')}}
+document.getElementById('prevMonth').onclick=()=>{viewDate.setMonth(viewDate.getMonth()-1);render()};document.getElementById('nextMonth').onclick=()=>{viewDate.setMonth(viewDate.getMonth()+1);render()};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setPage(b.dataset.page));document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>setPage(b.dataset.goto));
+document.getElementById('quickExpense').onclick=()=>openTransaction('expense');document.getElementById('quickIncome').onclick=()=>openTransaction('income');document.getElementById('addRecord').onclick=()=>openTransaction('expense');document.getElementById('editBudget').onclick=()=>{setPage('settings');document.getElementById('settingsBudget').focus()};
+document.getElementById('saveBudget').onclick=()=>{const n=Number(document.getElementById('settingsBudget').value),reserve=Number(document.getElementById('settingsReserve').value);if(n<0||reserve<0){toast('金額不可小於零');return}data.budgets[monthKey()]=n;data.essentialReserve=reserve;save();render();toast('預算與生活費保留額已儲存')};
+document.getElementById('filterType').onchange=renderRecords;document.getElementById('filterCategory').onchange=renderRecords;
+document.getElementById('recordList').onclick=e=>{const el=e.target.closest('.entry');if(!el)return;const t=data.transactions.find(x=>x.id===el.dataset.id);if(t)openTransaction(t.type,t)};
+document.getElementById('recentList').onclick=e=>{const el=e.target.closest('.entry');if(!el)return;const t=data.transactions.find(x=>x.id===el.dataset.id);if(t)openTransaction(t.type,t)};
+document.getElementById('addRecurring').onclick=openRecurring;document.getElementById('addInstallment').onclick=openInstallment;
+document.getElementById('recurringList').onclick=e=>{const id=e.target.dataset.delRec;if(id&&confirm('刪除這筆固定支出設定？')){data.recurring=data.recurring.filter(x=>x.id!==id);save();render()}};
+document.getElementById('installmentList').onclick=e=>{const paid=e.target.dataset.paid,del=e.target.dataset.delInst;if(paid){const x=data.installments.find(x=>x.id===paid);if(x&&x.paid<x.count){x.paid++;save();render();toast('已更新已繳期數')}}if(del&&confirm('刪除這筆分期設定？')){data.installments=data.installments.filter(x=>x.id!==del);save();render()}};
+document.getElementById('exportData').onclick=()=>{const json=JSON.stringify({...data,exportedAt:new Date().toISOString(),app:'日常帳本'},null,2);const filename=`日常帳本備份-${today()}.json`;if(window.Android&&typeof window.Android.saveBackup==='function'){window.Android.saveBackup(json,filename);toast('請選擇備份檔案儲存位置')}else{const blob=new Blob([json],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();URL.revokeObjectURL(a.href);toast('備份已下載')}};
+document.getElementById('importButton').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!parsed||!Array.isArray(parsed.transactions)||!Array.isArray(parsed.recurring)||!Array.isArray(parsed.installments)||typeof parsed.budgets!=='object')throw Error();if(confirm('還原會以備份內容取代目前資料，建議先匯出現有資料。確定繼續？')){data={...fresh(),...parsed};save();render();toast('資料已還原')}}catch(err){alert('檔案格式不正確，無法還原。')}e.target.value=''};
+document.getElementById('clearData').onclick=()=>{if(confirm('確定清除本機所有記帳資料？建議先匯出備份。此操作無法復原。')){data=fresh();save();render();toast('本機資料已清除')}};
+document.getElementById('closeModal').onclick=closeModal;document.getElementById('modalBack').onclick=e=>{if(e.target.id==='modalBack')closeModal()};
+
+function openDecision(){
+ const items=monthItems(), income=sum(items,'income'), spent=sum(items,'expense');
+ const budget=Number(data.budgets[monthKey()]||0);
+ const recurring=data.recurring.reduce((s,x)=>s+Number(x.amount||0),0);
+ const installments=data.installments.reduce((s,x)=>s+(Number(x.paid)<Number(x.count)?Number(x.amount||0):0),0);
+ modal('消費前想一想',`
+ <p class="small muted" style="line-height:1.7;margin-top:0">這是一個理性檢查工具，不是財務保證。它會先看本月預算，再預留尚未記入本月帳目的固定支出與分期款。</p>
+ ${field('想購買的金額（NT$）','dAmount','number','','min="1" step="1" inputmode="numeric" placeholder="例如 1500"')}
+ <div class="field"><label>這筆消費的性質</label><select id="dNeed"><option value="want">想要／非必要</option><option value="need">必要／近期需要</option></select></div>
+ <div class="field"><label style="display:flex;align-items:flex-start;gap:9px;color:var(--ink);font-size:13px"><input id="dIncluded" type="checkbox" style="width:auto;margin-top:2px"> 本月固定支出與分期款，已經全部記入本月支出</label></div>
+ <div class="card" style="margin:12px 0;background:#f8f6f0;box-shadow:none">
+  <div class="row small"><span class="muted">本月預算</span><strong>${budget?money(budget):'尚未設定'}</strong></div>
+  <div class="row small" style="margin-top:8px"><span class="muted">本月已記錄支出</span><strong>${money(spent)}</strong></div>
+  <div class="row small" style="margin-top:8px"><span class="muted">固定支出清單合計</span><strong>${money(recurring)}</strong></div>
+  <div class="row small" style="margin-top:8px"><span class="muted">未繳分期每月合計</span><strong>${money(installments)}</strong></div>
+  <div class="row small" style="margin-top:8px"><span class="muted">基本生活費保留額</span><strong>${money(data.essentialReserve||0)}</strong></div>
+ </div>
+ <button class="btn full" id="runDecision">幫我評估</button>
+ <div id="decisionResult"></div>`);
+ document.getElementById('runDecision').onclick=()=>{
+  const amount=Number(document.getElementById('dAmount').value);
+  const need=document.getElementById('dNeed').value;
+  const included=document.getElementById('dIncluded').checked;
+  const result=document.getElementById('decisionResult');
+  if(!(amount>0)){toast('請先輸入想購買的金額');return}
+  if(!budget){result.innerHTML='<div class="notice" style="margin-top:14px">目前還沒有設定本月預算。先到「設定」填入預算，評估結果才會有依據。</div>';return}
+  const remaining=budget-spent;
+  const commitments=included?0:recurring+installments;
+  const reserve=Number(data.essentialReserve)||0;
+  const available=remaining-commitments-reserve;
+  const after=available-amount;
+  let heading,body,style;
+  if(available<=0||amount>available){
+    heading=need==='need'?'目前預算空間不足，先找可行方案':'建議暫緩這筆消費';
+    body=need==='need'
+      ?'這筆可能有實際需要，但依目前輸入的預算與預留款，空間不足。可以先比較替代品、分階段購買，或重新安排本月預算。'
+      :'這筆金額會超過目前可規劃的預算餘額。建議先延後，等下個月預算或確認其他支出後再決定。';
+    style='warn';
+  }else if(need==='need'){
+    heading='預算目前容納得下這筆必要支出';
+    body='可以考慮購買。付款前仍建議確認它確實近期需要、價格合理，而且不會影響食物、交通、住房等基本生活費。';
+    style='ok';
+  }else{
+    heading='預算目前容納得下，但可以先等等';
+    body='這筆想要型消費沒有超出目前估算的可規劃餘額。若不是急需，可以先放進願望清單，隔一天再看是否仍然想買。';
+    style='ok';
+  }
+  result.innerHTML=`<div class="card" style="margin-top:14px;border-color:${style==='warn'?'#e6c7bf':'#dce5d9'}"><span class="pill ${style==='warn'?'warn':''}">${style==='warn'?'建議留意':'評估結果'}</span><h3 style="font-size:17px;margin:12px 0 7px">${heading}</h3><p class="small muted" style="line-height:1.7">${body}</p><div class="divider"></div><div class="row small"><span class="muted">估算可規劃餘額（購買前）</span><strong>${money(available)}</strong></div><div class="row small" style="margin-top:8px"><span class="muted">購買後估算餘額</span><strong>${money(after)}</strong></div><p class="small muted" style="line-height:1.6;margin-bottom:0">計算方式：本月預算 − 已記錄支出 −（尚未記入帳本的固定支出與未繳分期月付金）− 基本生活費保留額。固定支出與分期金額以你自行維護的清單為準。</p></div>`;
+ };
+}
+
+ document.getElementById('openDecision').onclick=openDecision;
+ render();
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
